@@ -22,6 +22,48 @@ h2{font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:.5px;margin-bot
 .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .kicker{display:inline-block;font-size:13px;letter-spacing:3px;color:var(--neon3);border:1px solid rgba(34,211,238,.35);border-radius:999px;padding:4px 14px;margin-bottom:18px;background:rgba(34,211,238,.06)}
 
+/* ===== 折叠菜单（汉堡） ===== */
+.nav-btn{position:fixed;top:18px;left:18px;z-index:60;width:48px;height:48px;border-radius:14px;
+  background:rgba(13,18,36,.85);border:1px solid rgba(140,150,255,.35);cursor:pointer;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;transition:.25s;backdrop-filter:blur(6px)}
+.nav-btn:hover{border-color:var(--neon3);box-shadow:0 0 20px rgba(34,211,238,.35)}
+.nav-btn span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--txt);transition:.3s}
+.nav-btn.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.nav-btn.open span:nth-child(2){opacity:0}
+.nav-btn.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.nav-mask{position:fixed;inset:0;z-index:50;background:rgba(3,5,12,.6);opacity:0;pointer-events:none;transition:.3s;backdrop-filter:blur(2px)}
+.nav-mask.show{opacity:1;pointer-events:auto}
+.nav-drawer{position:fixed;top:0;left:0;bottom:0;z-index:55;width:min(300px,82vw);
+  background:rgba(10,14,26,.97);border-right:1px solid var(--line);
+  transform:translateX(-105%);transition:transform .32s cubic-bezier(.4,0,.2,1);
+  padding:88px 22px 30px;display:flex;flex-direction:column;gap:6px;backdrop-filter:blur(10px)}
+.nav-drawer.open{transform:translateX(0)}
+.nav-drawer a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;
+  color:var(--txt);text-decoration:none;font-size:16.5px;font-weight:600;transition:.2s;border:1px solid transparent}
+.nav-drawer a:hover{background:rgba(79,124,255,.12);border-color:rgba(140,150,255,.3);transform:translateX(4px)}
+.nav-drawer a .ico{font-size:20px;width:26px;text-align:center}
+.nav-drawer .nav-foot{margin-top:auto;color:var(--dim);font-size:12.5px;text-align:center;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  .nav-btn{left:auto;right:18px}
+  .nav-drawer{left:auto;right:0;border-right:none;border-left:1px solid var(--line);transform:translateX(105%)}
+  .nav-drawer.open{transform:translateX(0)}
+}
+
+/* ===== 打赏弹窗 ===== */
+.tip-mask{position:fixed;inset:0;z-index:70;background:rgba(3,5,12,.72);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(4px)}
+.tip-mask.show{display:flex}
+.tip-card{background:var(--card);border:1px solid rgba(168,85,247,.45);border-radius:22px;max-width:460px;width:100%;
+  padding:38px 30px;text-align:center;box-shadow:0 0 70px rgba(168,85,247,.35);animation:tipIn .3s ease}
+@keyframes tipIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
+.tip-card .emoji{font-size:52px;display:block;margin-bottom:16px}
+.tip-card h3{font-size:clamp(20px,4.5vw,26px);font-weight:800;margin-bottom:14px}
+.tip-card .quote{font-size:clamp(17px,4vw,21px);font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px}
+.tip-card p{color:var(--dim);font-size:14.5px;margin-bottom:22px}
+.tip-card .tip-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tip-card .tip-btns .btn{padding:12px 20px;font-size:15px;flex:1;min-width:140px}
+.tip-close{margin-top:18px;background:none;border:none;color:var(--dim);font-size:14px;cursor:pointer;text-decoration:underline}
+.tip-close:hover{color:var(--txt)}
+
 /* ===== HERO ===== */
 .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-top:60px}
 .logo{font-size:clamp(44px,11vw,96px);font-weight:900;letter-spacing:2px;line-height:1.1;
@@ -70,17 +112,6 @@ h2{font-size:clamp(26px,5vw,40px);font-weight:800;letter-spacing:.5px;margin-bot
 .about-box b{color:var(--txt)}
 .about-box .q{font-size:clamp(18px,3.4vw,24px);color:var(--txt);font-weight:700;margin-bottom:14px}
 
-/* ===== DOWNLOAD ===== */
-.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.dl-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 14px;border-radius:16px;
-  background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--txt);transition:.3s;text-align:center}
-.dl-btn:hover{transform:translateY(-5px);border-color:rgba(140,120,255,.6);box-shadow:0 0 40px rgba(120,100,255,.35)}
-.dl-btn .os{font-size:34px}
-.dl-btn .name{font-weight:700}
-.dl-btn .ver{font-size:12.5px;color:var(--dim);word-break:break-all}
-.dl-status{margin-top:18px;text-align:center;color:var(--dim);font-size:13.5px}
-.dl-status a{color:var(--neon3)}
-
 /* ===== FOOTER ===== */
 footer{border-top:1px solid var(--line);padding:36px 0 48px;text-align:center;color:var(--dim);font-size:13.5px}
 footer a{color:var(--neon3);text-decoration:none}
@@ -101,15 +132,44 @@ footer .row{margin-top:8px}
   .card,.card-big{grid-column:span 1}
   .card-wide{grid-column:span 1;flex-direction:column;align-items:flex-start}
   .show{grid-template-columns:1fr}
-  .dl{grid-template-columns:1fr}
   .hero-btns{max-width:100%}
   .author-links{flex-direction:column}
   .author-links .btn{width:100%}
 }
 </style>
 </head>
-<body>
+<body data-visualization-style="knowledge-technology">
 <canvas id="stars"></canvas>
+
+<!-- 折叠菜单按钮：电脑版左上角，手机版右上角 -->
+<button class="nav-btn" id="navBtn" aria-label="打开菜单" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+<div class="nav-mask" id="navMask"></div>
+<nav class="nav-drawer" id="navDrawer" aria-label="站点菜单">
+  <a href="index.html"><span class="ico">🏠</span>首页</a>
+  <a href="download.html"><span class="ico">⬇️</span>下载页</a>
+  <a href="index.html#about"><span class="ico">🔧</span>关于引擎</a>
+  <a href="index.html#author"><span class="ico">👨‍💻</span>作者</a>
+  <a href="#" id="tipEntry"><span class="ico">💝</span>打赏作者</a>
+  <a href="https://github.com/Jdj497949/PhysicsEngine3D" target="_blank" rel="noopener"><span class="ico">🐙</span>GitHub 仓库</a>
+  <div class="nav-foot">NovaEngine3D · MIT 开源</div>
+</nav>
+
+<!-- 打赏弹窗 -->
+<div class="tip-mask" id="tipMask" role="dialog" aria-modal="true" aria-label="打赏作者">
+  <div class="tip-card">
+    <span class="emoji">💝</span>
+    <h3>打赏作者？</h3>
+    <p class="quote">"反正都是给你们的，我要什么钱呢？"</p>
+    <p>引擎永久免费开源，能帮到你就是最好的打赏。<br>真想支持的话——去抖音点个关注、给仓库点个星星，比啥都强！</p>
+    <div class="tip-btns">
+      <a class="btn btn-primary" href="https://v.douyin.com/j0ibIXnRbFk/" target="_blank" rel="noopener">🎵 去抖音关注</a>
+      <a class="btn btn-ghost" href="https://github.com/Jdj497949/PhysicsEngine3D" target="_blank" rel="noopener">⭐ 给个 Star</a>
+    </div>
+    <button class="tip-close" id="tipClose">先逛逛，不用了</button>
+  </div>
+</div>
 
 <div class="wrap">
 
@@ -118,7 +178,7 @@ footer .row{margin-top:8px}
     <div class="logo">NovaEngine3D</div>
     <p class="slogan">一个用 C++ 从零写起的 3D 物理引擎个人项目 —— 物理模拟、蓝图编辑、资源加密、视觉小说层，边学边做，持续更新。</p>
     <div class="hero-btns">
-      <a class="btn btn-primary" href="#download">⬇ 下载引擎</a>
+      <a class="btn btn-primary" href="download.html">⬇ 下载引擎</a>
       <a class="btn btn-ghost" href="https://github.com/Jdj497949/PhysicsEngine3D">⭐ GitHub 仓库</a>
     </div>
     <p class="hero-meta"><span>13</span> 个独立程序 · <span>15000+</span> 行代码 · <span>3</span> 平台构建 · MIT 开源</p>
@@ -184,38 +244,9 @@ footer .row{margin-top:8px}
     </div>
   </section>
 
-  <!-- DOWNLOAD -->
-  <section id="download">
-    <span class="kicker">DOWNLOAD</span>
-    <h2>拿走，<span class="grad-text">直接玩</span></h2>
-    <p style="opacity:.75;margin:0 0 18px">三种下载方式，按需选择 👇</p>
-    <div class="dl">
-      <a class="dl-btn" id="dl-ed-win" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest"><span class="os">🛠️</span><span class="name">仅编辑器</span><span class="ver" id="v-ed-win">获取版本中…</span></a>
-      <a class="dl-btn" id="dl-full-win" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest"><span class="os">📦</span><span class="name">编辑器 + 启动器</span><span class="ver" id="v-full-win">获取版本中…</span></a>
-      <a class="dl-btn" id="dl-lr-win" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest"><span class="os">🚀</span><span class="name">仅启动器</span><span class="ver" id="v-lr-win">获取版本中…</span></a>
-      <a class="dl-btn" id="dl-ed-linux" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest"><span class="os">🛠️</span><span class="name">仅编辑器 · Linux</span><span class="ver" id="v-ed-linux">获取版本中…</span></a>
-      <a class="dl-btn" id="dl-full-linux" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest"><span class="os">📦</span><span class="name">编辑器 + 启动器 · Linux</span><span class="ver" id="v-full-linux">获取版本中…</span></a>
-      <a class="dl-btn" id="dl-lr-linux" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest"><span class="os">🚀</span><span class="name">仅启动器 · Linux</span><span class="ver" id="v-lr-linux">获取版本中…</span></a>
-      <a class="dl-btn" id="dl-mac" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest"><span class="os">🍎</span><span class="name">macOS</span><span class="ver" id="v-mac">云端编译中…</span></a>
-    </div>
-    <p class="dl-status" id="dl-status">正在从 GitHub Releases 读取最新版本…</p>
-
-    <div style="margin-top:44px">
-      <span class="kicker">LEARN</span>
-      <h2>零基础<span class="grad-text">学习模板</span></h2>
-      <p style="opacity:.75;margin:0 0 18px">下载后用启动器「新建项目 → 从模板创建」，一键生成可运行的小游戏工程，改改就能玩 👇</p>
-      <div class="dl">
-        <a class="dl-btn" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest/download/Template-2D-Platformer.zip"><span class="os">🧱</span><span class="name">2D 平台跳跃</span><span class="ver">A/D 移动 · 空格跳跃</span></a>
-        <a class="dl-btn" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest/download/Template-2D-Shooter.zip"><span class="os">🎯</span><span class="name">2D 射击</span><span class="ver">5 架敌机 · 掩体 · 得分</span></a>
-        <a class="dl-btn" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest/download/Template-3D-Physics.zip"><span class="os">🧊</span><span class="name">3D 物理沙盒</span><span class="ver">刚体 · 碰撞 · 布娃娃</span></a>
-        <a class="dl-btn" href="https://github.com/Jdj497949/PhysicsEngine3D/releases/latest/download/Template-Visual-Novel.zip"><span class="os">📖</span><span class="name">视觉小说</span><span class="ver">对话 · 立绘 · 分支选项</span></a>
-      </div>
-    </div>
-  </section>
-
   <footer>
     <p>NovaEngine3D · 基于 MIT 协议开源 · © 2026 Jdj497949</p>
-    <p class="row"><a href="https://github.com/Jdj497949/PhysicsEngine3D">GitHub 主页</a> · <a href="https://github.com/Jdj497949/PhysicsEngine3D/releases">全部版本</a> · <a href="https://github.com/Jdj497949/PhysicsEngine3D/blob/main/README.md">使用文档</a></p>
+    <p class="row"><a href="download.html">下载引擎</a> · <a href="https://github.com/Jdj497949/PhysicsEngine3D/releases">全部版本</a> · <a href="https://github.com/Jdj497949/PhysicsEngine3D/blob/main/README.md">使用文档</a></p>
   </footer>
 </div>
 
@@ -253,35 +284,29 @@ document.querySelectorAll('.card').forEach(function(el){
   });
 });
 
-/* ===== GitHub Releases 自动取包（带兜底） ===== */
+/* ===== 折叠菜单 ===== */
 (function(){
-  var API='https://api.github.com/repos/Jdj497949/PhysicsEngine3D/releases/latest';
-  var st=document.getElementById('dl-status');
-  function fail(msg){st.textContent=msg||'⚠️ 自动获取失败，请直接前往 GitHub Releases 页面下载。';}
-  try{
-    fetch(API).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-      if(!d||!d.assets)throw 0;
-      var ver=d.tag_name||'latest';
-      st.innerHTML='✅ 最新版本 <b>'+ver+'</b> · 共 '+d.assets.length+' 个文件';
-      // 三种选择：仅编辑器 / 编辑器+启动器 / 仅启动器
-      var map={
-        'ed-win':  ['setup'],
-        'full-win':['windows.zip'],
-        'lr-win':  ['launcher-windows'],
-        'ed-linux':['.tar.gz'],
-        'full-linux':['full-linux'],
-        'lr-linux':['launcher-linux'],
-        'mac':     ['mac','osx','darwin']
-      };
-      Object.keys(map).forEach(function(k){
-        var hit=d.assets.find(function(a){var n=a.name.toLowerCase();return map[k].some(function(kw){return n.indexOf(kw)>-1})});
-        var el=document.getElementById('dl-'+k);
-        if(hit){el.href=hit.browser_download_url;document.getElementById('v-'+k).textContent=hit.name+' ('+(hit.size/1048576).toFixed(1)+'MB)';}
-        else{document.getElementById('v-'+k).textContent=ver+' · 前往 Releases 页查看';}
-      });
-    }).catch(function(){fail()});
-    setTimeout(function(){if(st.textContent.indexOf('读取')>-1)fail()},8000);
-  }catch(e){fail()}
+  var btn=document.getElementById('navBtn'),drawer=document.getElementById('navDrawer'),mask=document.getElementById('navMask');
+  function set(open){
+    btn.classList.toggle('open',open);
+    drawer.classList.toggle('open',open);
+    mask.classList.toggle('show',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'关闭菜单':'打开菜单');
+  }
+  btn.addEventListener('click',function(){set(!drawer.classList.contains('open'))});
+  mask.addEventListener('click',function(){set(false)});
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+
+/* ===== 打赏弹窗 ===== */
+(function(){
+  var entry=document.getElementById('tipEntry'),mask=document.getElementById('tipMask'),close=document.getElementById('tipClose');
+  entry.addEventListener('click',function(e){e.preventDefault();mask.classList.add('show')});
+  close.addEventListener('click',function(){mask.classList.remove('show')});
+  mask.addEventListener('click',function(e){if(e.target===mask)mask.classList.remove('show')});
+  addEventListener('keydown',function(e){if(e.key==='Escape')mask.classList.remove('show')});
 })();
 </script>
 </body>
